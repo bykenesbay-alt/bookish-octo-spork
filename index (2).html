@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр лечебного массажа | Кызылорда</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .header-bg {
+            background: linear-gradient(135deg, rgba(72,209,204,0.95) 0%, rgba(199,166,52,0.9) 100%);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(72,209,204,1) 0%, rgba(199,166,52,0.9) 100%), 
+                        url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiPjxkZWZzPjxmaWx0ZXIgaWQ9ImEiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTAiLz48L2ZpbHRlcj48L2RlZnM+PHBhdGggZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIwLjEiIGQ9Ik0wIDBoMTAwdjEwMEgweiIgZmlsbD0iIzAwMCIvPjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-card {
+            background-size: 150% 150%;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .pattern-bg {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyMTIsMTc1LDU1LDAuMSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-teal-400 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">CM</div>
+                <h1 class="text-xl font-bold text-teal-600 font-lora">Центр лечебного массажа</h1>
+            </div>
+            
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="#home" class="text-gray-700 hover:text-teal-600 transition">Главная</a></li>
+                    <li><a href="#about" class="text-gray-700 hover:text-teal-600 transition">О специалисте</a></li>
+                    <li><a href="#services" class="text-gray-700 hover:text-teal-600 transition">Услуги</a></li>
+                    <li><a href="#contact" class="text-gray-700 hover:text-teal-600 transition">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <a href="https://wa.me/yourphonenumber" class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-full flex items-center transition shadow-md">
+                <i class="fab fa-whatsapp mr-2"></i> Записаться
+            </a>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <ul class="space-y-4">
+                <li><a href="#home" class="block text-gray-700 hover:text-teal-600 transition">Главная</a></li>
+                <li><a href="#about" class="block text-gray-700 hover:text-teal-600 transition">О специалисте</a></li>
+                <li><a href="#services" class="block text-gray-700 hover:text-teal-600 transition">Услуги</a></li>
+                <li><a href="#contact" class="block text-gray-700 hover:text-teal-600 transition">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-4 py-16 flex flex-col items-center justify-center text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 font-lora fade-in delay-1 text-shadow">Центр лечебного массажа в Кызылорде</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl fade-in delay-2 text-shadow">Здоровье и гармония вашего тела</p>
+            <a href="https://wa.me/yourphonenumber" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition transform hover:scale-105 shadow-lg fade-in delay-3 flex items-center">
+                <i class="fas fa-calendar-check mr-3"></i> Записаться на массаж
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white pattern-bg">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white bg-opacity-90 rounded-xl shadow-lg p-8 md:p-12">
+                <h2 class="text-3xl font-bold text-center mb-8 text-teal-600 font-lora fade-in">О специалисте</h2>
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 mb-6 md:mb-0 md:mr-8 fade-in delay-1">
+                        <div class="w-48 h-48 mx-auto rounded-full bg-gradient-to-br from-teal-400 to-amber-400 flex items-center justify-center text-white text-6xl">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 fade-in delay-2">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Приём ведёт сертифицированный специалист — Гулмира Сарсенбековна. 
+                            Более 35 лет опыта, индивидуальный подход к каждому пациенту, 
+                            внимательность и забота о вашем здоровье. Использование современных 
+                            методик лечебного массажа позволяет достичь максимального эффекта 
+                            при минимальном дискомфорте.
+                        </p>
+                        <div class="mt-6 flex space-x-4">
+                            <div class="bg-teal-100 text-teal-800 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-certificate mr-2"></i> Сертифицированный специалист
+                            </div>
+                            <div class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">
+                                <i class="fas fa-award mr-2"></i> 35+ лет опыта
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 text-teal-600 font-lora fade-in">Наши услуги</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden fade-in delay-1">
+                    <div class="bg-teal-100 h-40 flex items-center justify-center text-teal-600 text-5xl">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-teal-700 font-lora">Гирудотерапия</h3>
+                        <p class="text-gray-600">Лечебная методика с использованием медицинских пиявок для улучшения кровообращения и лимфотока.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden fade-in delay-2">
+                    <div class="bg-amber-100 h-40 flex items-center justify-center text-amber-600 text-5xl">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-teal-700 font-lora">Точечный лечебный массаж</h3>
+                        <p class="text-gray-600">Воздействие на биологически активные точки для снятия боли и улучшения работы органов.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden fade-in delay-3">
+                    <div class="bg-teal-100 h-40 flex items-center justify-center text-teal-600 text-5xl">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-teal-700 font-lora">Висцеральный массаж</h3>
+                        <p class="text-gray-600">Методика ручного воздействия на внутренние органы через переднюю стенку живота.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden fade-in delay-4">
+                    <div class="bg-amber-100 h-40 flex items-center justify-center text-amber-600 text-5xl">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-teal-700 font-lora">Неопрактика</h3>
+                        <p class="text-gray-600">Современный метод коррекции осанки и лечения опорно-двигательного аппарата.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-teal-700 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 font-lora fade-in">Контакты</h2>
+            
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in delay-1">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 font-lora">Адрес</h3>
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-amber-300 text-xl"></i>
+                            Bilis Nurpeisova 16, Kyzylorda
+                        </p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4 font-lora">Телефон</h3>
+                        <div class="flex items-center space-x-4">
+                            <a href="tel:+7XXXXXXXXXX" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-full font-medium transition flex items-center">
+                                <i class="fas fa-phone mr-2"></i> Позвонить
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 font-lora">Социальные сети</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-xl hover:bg-opacity-30 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-xl hover:bg-opacity-30 transition">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-xl hover:bg-opacity-30 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-xl hover:bg-opacity-30 transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in delay-2">
+                    <h3 class="text-xl font-semibold mb-4 font-lora">Свяжитесь с нами</h3>
+                    <a href="https://wa.me/yourphonenumber" class="block bg-white text-teal-700 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition mb-6 text-center shadow-lg">
+                        <i class="fab fa-whatsapp mr-2 text-teal-600"></i> Написать в WhatsApp
+                    </a>
+                    
+                    <div class="bg-white bg-opacity-10 p-6 rounded-xl">
+                        <h4 class="font-medium mb-4 font-lora">Часы работы:</h4>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between">
+                                <span>Понедельник - Пятница</span>
+                                <span>9:00 - 19:00</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Суббота</span>
+                                <span>10:00 - 17:00</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Воскресенье</span>
+                                <span>Выходной</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-teal-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">© 2023 Центр лечебного массажа в Кызылорде. Все права защищены.</p>
+            <p class="text-teal-300">С заботой о вашем здоровье</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-teal-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Smooth fade-in animation for elements
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        fadeElements.forEach(element => {
+            fadeInObserver.observe(element);
+            element.style.transform = 'translateY(30px)';
+        });
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=zhonibek/acjp" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
+</html>
